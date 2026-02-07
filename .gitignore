@@ -38,4 +38,4 @@ runs/
 
 # Data cache
 .cache/
-data/
+/data/
