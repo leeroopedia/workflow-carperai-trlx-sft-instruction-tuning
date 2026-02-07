@@ -1,0 +1,7 @@
+trlx>=0.6.0
+torch>=1.13.0
+transformers>=4.25.0
+datasets>=2.8.0
+accelerate>=0.15.0
+pyyaml>=6.0
+peft>=0.2.0

@@ -1,0 +1,47 @@
+# Default SFT Training Configuration
+# ====================================
+# Adjust these parameters for your use case.
+# Values here correspond to trlx default_sft_config() defaults.
+
+model:
+  # HuggingFace model name or local path
+  model_path: "gpt2"
+  # Number of layers to unfreeze (-1 = all layers)
+  num_layers_unfrozen: -1
+
+tokenizer:
+  tokenizer_path: "gpt2"
+  truncation_side: "right"
+
+train:
+  # Maximum sequence length (prompt + completion)
+  seq_length: 1024
+  # Training batch size per device
+  batch_size: 8
+  # Total training steps (overrides epochs if reached first)
+  total_steps: 1000
+  # Number of training epochs
+  epochs: 100
+  # Steps between checkpoint saves
+  checkpoint_interval: 10000
+  # Steps between evaluation runs
+  eval_interval: 100
+
+optimizer:
+  name: "adamw"
+  lr: 1.0e-4
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 1.0e-6
+
+scheduler:
+  name: "cosine_annealing"
+  T_max: 1.0e+12
+  eta_min: 1.0e-4
+
+generation:
+  # Generation kwargs used during evaluation
+  max_new_tokens: 40
+  top_k: 0
+  top_p: 1.0
+  do_sample: true
